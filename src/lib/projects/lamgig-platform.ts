@@ -20,43 +20,43 @@ export const lamgigPlatform: Project = {
   screenshots: [
     {
       src: "/lamgig/screenshot-calendar.jpg",
-      alt: "Calendar in the LamGig dashboard for the salon demo: a day of sample appointments in a column for each team member, with New booking, Walk-in, and Block time buttons",
+      alt: "Calendar in the LamGig dashboard for the salon demo: a Thursday of sample appointments in a column for each team member, with Add points, Walk-in, Block time, and New booking buttons",
     },
     {
       src: "/lamgig/screenshot-website-salon.jpg",
-      alt: "Home page of the salon demo's website: a large photo of nails being painted, the salon's name, today's opening time, and a Book now button",
+      alt: "Home page of the salon demo's website late at night: a large photo of nails being painted, the salon's name, Closed, opens tomorrow at 9:30 AM, and a Book button",
     },
     {
       src: "/lamgig/screenshot-booking.jpg",
-      alt: "Booking page on the salon demo's website at step 3 of 4: a row of dates and the open times for a gel manicure, with the service, person, and total summarized below",
+      alt: "Booking page on the salon demo's website at step 3 of 4, the same night: a gel manicure on Tuesday at 10:00 AM chosen from the morning's open times, beside a Your appointment card with the service, person, time, total, and a Continue button",
     },
     {
       src: "/lamgig/screenshot-ordering.jpg",
-      alt: "Order for pickup page on the cafe demo's website: coffees with photos and prices, one marked sold out, beside a Your order panel",
+      alt: "Order for pickup page on the cafe demo's website: coffees with photos and prices, one marked sold out, beside a Your order panel holding a large Vietnamese Iced Coffee with oat milk and a Go to checkout button",
     },
     {
       src: "/lamgig/screenshot-orders.jpg",
-      alt: "Orders screen for the cafe demo: sample orders in New, Preparing, and Ready columns with a one-tap button on each, plus controls to pause online orders and mark items sold out",
+      alt: "Orders screen for the cafe demo: sample orders in New, Preparing, and Ready columns with a one-tap button on each, plus Taking orders until 11:55 PM and controls to pause online orders and mark items sold out",
     },
     {
       src: "/lamgig/screenshot-app.jpg",
-      alt: "Four screens from the cafe demo's iPhone app: the home screen with an Order online button, the menu, a mock-up of the level-up screen saying You reached Gold above a bottom navigation with Rewards selected, and a We miss you push notification on the lock screen. A caption says points are built and levels are a mock-up, not built yet",
+      alt: "Four screens from the cafe demo's iPhone app following one sample order: the bag saying it will earn 7 points, the order being made with a progress ring and 7 points on the way, the order ready to collect, and a mock-up of a level-up screen saying You're Gold now. A caption says points are built and levels are a mock-up, not built yet",
     },
     {
       src: "/lamgig/screenshot-customers.jpg",
-      alt: "Customers screen for the cafe demo: sample customers sorted into New, Regulars, VIP, At risk, Lapsed, Subscribed, and Rewards members, each with orders, lifetime value, and points",
+      alt: "Customers screen for the cafe demo: sample customers sorted into New, Regulars, VIP, At risk, Lapsed, Subscribed, and Rewards members, each with orders, lifetime value, last order, and points",
     },
     {
       src: "/lamgig/screenshot-automations.jpg",
-      alt: "Automations list in the cafe demo's Marketing screen: Welcome, Thank-you, Win-back, Birthday, and Loyalty milestone, each switched on, with sample counts of messages sent in the last 30 days",
+      alt: "Automations list in the cafe demo's Marketing screen: Welcome, Thank-you, Win-back, Birthday, and Loyalty milestone, each switched on, with sample counts of messages sent in the last 30 days and the daily send time",
     },
     {
       src: "/lamgig/screenshot-win-back.jpg",
-      alt: "Win-back automation report for the cafe demo, with sample figures: emails sent and opened, and the orders and sales that followed within 7 days, with a plain explanation of how they are counted",
+      alt: "Win-back automation for the cafe demo, switched on by email and app notification, with its report on sample figures: emails sent and opened, and the orders and sales that followed within 7 days, with a plain explanation of how they are counted",
     },
     {
       src: "/lamgig/screenshot-publish.jpg",
-      alt: "Publish screen: the live version, a Publish again button, and a version history with a one-click Roll back button beside every earlier version",
+      alt: "Publish screen for the cafe demo: version 3 live with a Publish again button, and a version history with a one-click Roll back button beside each earlier version",
     },
   ],
   summary:
