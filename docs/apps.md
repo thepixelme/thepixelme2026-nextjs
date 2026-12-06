@@ -313,7 +313,7 @@ State: `name`, `email`, `subject`, `message` — four independent `useState<stri
 | Server outcome | Client behavior |
 | --- | --- |
 | `200 { ok: true }` | `status = "sent"`, clear `subject` + `message` (keep `name` + `email`), auto-revert to `idle` after 4 s |
-| `429 { ok: false, error: "rate_limit" }` | `errorMsg = "Too many messages — try again in a few minutes."`, `status = "error"` |
+| `429 { ok: false, error: "rate_limit" }` | `errorMsg = "Too many messages. Try again in a few minutes."`, `status = "error"` |
 | `400 { ok: false, error: "validation" }` | `errorMsg = "Please check the form fields."`, `status = "error"` |
 | anything else (incl. network/parse failure, `500`) | `errorMsg = "Couldn't send. Please try again."`, `status = "error"` |
 
@@ -325,7 +325,7 @@ Layout: `<form className="flex h-full flex-col">` containing five stacked region
 2. **From row** — two adjacent borderless `<input>`s: name (flex-1) and email (`type="email"`, fixed `w-60`), separated by a thin `/` glyph in `text-foreground/20`. Both `required`.
 3. **Subject** — a single full-width borderless `<input>` at `text-[20px] font-medium tracking-tight`, with light placeholder styling. No label — the size signals its role.
 4. **Body** — a borderless `<textarea>` with `min-h-0 flex-1 resize-none bg-transparent px-7 py-5 text-[15px] leading-[1.7]`, absorbing remaining vertical space.
-5. **Footer** — `flex items-center justify-end gap-3 px-5 py-3 border-t border-separator`. Contains, in order: an `<output aria-live="polite">` status line pushed to the left via `mr-auto` (shows "Message sent — thanks!" in `text-foreground/70` when `status === "sent"`, or `errorMsg` in `text-red-500` when `status === "error"`; collapses via `empty:hidden` otherwise — note that `text-red-500` is a one-off semantic status color, **not** a theme token, because no danger token is defined in [globals.css](../src/app/globals.css) or [STYLEGUIDE.md](../STYLEGUIDE.md)); a `<kbd>` shortcut hint (`⌘ ↵`, hidden below `sm`); and a primary pill button: `rounded-full bg-accent px-5 h-9`. The button's icon + label switch on status — `Loader2` with `animate-spin` + "Sending…" while `sending`, `Check` + "Sent" while `sent` (also `disabled` so it can't re-submit during the 4 s auto-revert), otherwise lucide `Send` + "Send". Disabled state uses `opacity-40`. Hover applies `brightness-110`.
+5. **Footer** — `flex items-center justify-end gap-3 px-5 py-3 border-t border-separator`. Contains, in order: an `<output aria-live="polite">` status line pushed to the left via `mr-auto` (shows "Message sent. Thanks!" in `text-foreground/70` when `status === "sent"`, or `errorMsg` in `text-red-500` when `status === "error"`; collapses via `empty:hidden` otherwise — note that `text-red-500` is a one-off semantic status color, **not** a theme token, because no danger token is defined in [globals.css](../src/app/globals.css) or [STYLEGUIDE.md](../STYLEGUIDE.md)); a `<kbd>` shortcut hint (`⌘ ↵`, hidden below `sm`); and a primary pill button: `rounded-full bg-accent px-5 h-9`. The button's icon + label switch on status — `Loader2` with `animate-spin` + "Sending…" while `sending`, `Check` + "Sent" while `sent` (also `disabled` so it can't re-submit during the 4 s auto-revert), otherwise lucide `Send` + "Send". Disabled state uses `opacity-40`. Hover applies `brightness-110`.
 
 A local `FieldRow` helper renders rows 1–2: `flex items-center gap-5 border-b border-separator px-7 py-3.5` with a `w-10` label cell (`text-[10px] font-semibold uppercase tracking-[0.14em] text-foreground/40`) followed by a `flex-1` content cell. The subject row is rendered inline (no label).
 
@@ -383,7 +383,7 @@ The `<input>` handles `ArrowUp` / `ArrowDown` to walk through `history` (most-re
 
 | Command         | Output                                                                            |
 | --------------- | --------------------------------------------------------------------------------- |
-| `whoami`        | `${ABOUT.handle} — ${ABOUT.title}`                                                |
+| `whoami`        | `${ABOUT.handle}, ${ABOUT.title}`                                                 |
 | `ls`            | `HOME_LISTING` — `about.md  projects/`                                            |
 | `ls projects`   | One line per `PROJECTS` entry: `id` padded to `ID_WIDTH` (longest id + 2), then `title` |
 | `ls about.md`   | `about.md`                                                                        |

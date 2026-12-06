@@ -9,16 +9,16 @@ export const claudeswitcher: Project = {
   source: "https://github.com/thepixelme/claudeswitcher",
   logo: {
     src: "/claudeswitcher/logo.png",
-    alt: "ClaudeSwitcher app icon: a rounded square split diagonally between a warm terracotta half and a charcoal half, with a white typographic mark joining the two — a visual metaphor for switching between Personal and Work accounts",
+    alt: "ClaudeSwitcher app icon: a rounded square split diagonally between a warm terracotta half and a charcoal half, with a white typographic mark joining the two halves. The split stands for the switch between Personal and Work accounts",
   },
   screenshots: [
     {
       src: "/claudeswitcher/screenshot-0.png",
-      alt: "ClaudeSwitcher menu-bar popover with the Personal account active — `person.circle` icon in the menu bar, and a checkmark next to 'Open VS Code — Personal'",
+      alt: "ClaudeSwitcher menu-bar popover with the Personal account active: the `person.circle` icon in the menu bar, and a checkmark on the Personal entry for opening VS Code",
     },
     {
       src: "/claudeswitcher/screenshot-1.png",
-      alt: "ClaudeSwitcher menu-bar popover with the Work account active — `building.2.crop.circle` icon in the menu bar, and a checkmark next to 'Open VS Code — Work'",
+      alt: "ClaudeSwitcher menu-bar popover with the Work account active: the `building.2.crop.circle` icon in the menu bar, and a checkmark on the Work entry for opening VS Code",
     },
   ],
   summary:
@@ -37,13 +37,13 @@ export const claudeswitcher: Project = {
     "create-dmg",
   ],
   status:
-    "v1 — Developer ID signed, Apple notarized, distributed via Homebrew cask and signed DMG",
+    "v1, Developer ID signed and Apple notarized, distributed as a Homebrew cask and a signed DMG",
   problem:
     "Claude Code can use a different config directory through `CLAUDE_CONFIG_DIR`, which sounds simple until VS Code is already running. A second `code` launch hands off to the existing app process, and that process keeps its old environment.\n\nClaudeSwitcher makes the account switch explicit. It launches VS Code with the right config directory, brings forward the instance it started when it is safe to do so, and asks before quitting/reopening VS Code when the current process cannot be trusted.",
   highlights: [
     {
       title: "Only trusting the VS Code process it launched",
-      body: "If the selected account is already running, ClaudeSwitcher can simply bring VS Code to the front. The catch is knowing that the running app is still the one it launched. If the user quit VS Code and reopened it from the Dock, that new process may not have `CLAUDE_CONFIG_DIR` at all.\n\nThe app tracks the account and the exact PID it started, after filtering running apps by VS Code's bundle ID. That keeps the shortcut fast without guessing.",
+      body: "If the selected account is already running, ClaudeSwitcher can simply bring VS Code to the front. The catch is knowing that the running app is still the one it launched. If the user quit VS Code and reopened it from the Dock, that new process may not have `CLAUDE_CONFIG_DIR` at all.\n\nThe app tracks the account and the exact PID it started, after filtering running apps by VS Code's bundle ID. That keeps the shortcut fast, and it never has to guess whether the window in front is the one it opened.",
       code: "if appState.currentlyRunningAccount == account,\n   let launchedPID = appState.launchedProcessIdentifier,\n   let ours = running.first(where: { $0.processIdentifier == launchedPID }) {\n    ours.activate()\n    return\n}",
     },
     {
@@ -53,8 +53,8 @@ export const claudeswitcher: Project = {
     },
     {
       title: "Keeping persistent state small",
-      body: "The app only persists `lastLaunched` and `hasCompletedSetup`. Process IDs, launch state, and the currently running account live in memory because they are only true for the current session.\n\nThat keeps the menu-bar icon useful as a hint without turning it into authority. On restart, ClaudeSwitcher starts fresh instead of trying to reconcile stale process state.",
-      code: "// Persistent — survives app relaunch.\n@Published var lastLaunched: ClaudeAccount { didSet { ... } }\n@Published var hasCompletedSetup: Bool      { didSet { ... } }\n\n// Session-only — deliberately NOT persisted.\n@Published var currentlyRunningAccount: ClaudeAccount? = nil\n@Published var launchedProcessIdentifier: pid_t? = nil",
+      body: "The app only persists `lastLaunched` and `hasCompletedSetup`. Process IDs, launch state, and the currently running account live in memory because they are only true for the current session.\n\nSo the icon in the menu bar tells the user which account was launched last, and nothing more. On restart, ClaudeSwitcher starts fresh instead of trying to reconcile stale process state.",
+      code: "// Persistent: survives app relaunch.\n@Published var lastLaunched: ClaudeAccount { didSet { ... } }\n@Published var hasCompletedSetup: Bool      { didSet { ... } }\n\n// Session-only: deliberately NOT persisted.\n@Published var currentlyRunningAccount: ClaudeAccount? = nil\n@Published var launchedProcessIdentifier: pid_t? = nil",
     },
   ],
   designNotes:

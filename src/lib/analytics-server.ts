@@ -6,7 +6,7 @@ import {
 } from "@/lib/analytics-consent";
 
 /**
- * Read the analytics consent cookie at request time. Server-only — imports
+ * Read the analytics consent cookie at request time. Server-only, because it imports
  * `next/headers`. Must not be reached from client code.
  *
  * Imports only from `next/headers` and `analytics-consent` so the server graph

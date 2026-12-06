@@ -6,11 +6,11 @@ import { type ConsentValue, writeConsent } from "@/lib/analytics";
 export interface UseAnalyticsConsent {
   /** Persisted consent value, seeded from the server cookie read. */
   consent: ConsentValue | null;
-  /** Session-only display state — true when the consent card should render. */
+  /** Session-only display state, true when the consent card should render. */
   promptVisible: boolean;
   /** True when `NEXT_PUBLIC_GA_ID` is set. */
   enabled: boolean;
-  /** True when consent is granted AND env var is set — drives `<GoogleAnalytics>` mount. */
+  /** True when consent is granted AND env var is set, which drives `<GoogleAnalytics>` mount. */
   analyticsEnabled: boolean;
   accept: () => void;
   decline: () => void;
@@ -21,7 +21,7 @@ const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 /**
  * Google's documented per-property opt-out flag. Honored immediately by
  * already-loaded gtag.js for all subsequent calls (page_view on navigation,
- * config, etc.) — independent of whether the React `<GoogleAnalytics>`
+ * config, etc.), independent of whether the React `<GoogleAnalytics>`
  * component is mounted.
  *
  * https://developers.google.com/analytics/devguides/collection/analyticsjs/user-opt-out

@@ -7,40 +7,76 @@ export const bonnevilleMobile: Project = {
   orientation: "portrait",
   screenshots: [
     {
-      src: "/bonneville-mobile/screenshot-homescreen.jpg",
-      alt: "Seattle Sports home screen on iPhone with branded station header, content-type tabs (All / News / Podcasts / Videos / Shorts), a featured live MLB show card with red play button, a live Tigers vs Royals scoreboard, and the persistent bottom tab bar",
+      src: "/bonneville-mobile/screenshot-home.jpg",
+      alt: "Seattle Sports home screen with the station switcher and notification bell, content-type tabs (All / News / Podcasts / Contests / Videos), a Live/Schedule section with the live show playing, a Featured Videos row, and the floating Home / Videos / Connect / Explore / My tab bar",
     },
     {
-      src: "/bonneville-mobile/screenshot-videoscreen.jpg",
-      alt: "Videos tab with a horizontally-scrolling Featured row of episode tiles above a Shorts row of portrait video thumbnails",
+      src: "/bonneville-mobile/screenshot-explore.jpg",
+      alt: "Explore screen on the For you tab, with a grid of followable teams (Seahawks, Mariners, WSU Cougars, UW Huskies, Kraken, Sounders, Storm, Gonzaga) showing which are followed, above per-team news rows",
     },
     {
-      src: "/bonneville-mobile/screenshot-actionscreen.jpg",
-      alt: "Connect screen letting listeners interact with the station via SMS to the studio line, voice-message recording, and a coming-soon section for additional channels",
+      src: "/bonneville-mobile/screenshot-connect.jpg",
+      alt: "Connect screen offering three ways to reach the studio (text the studio line, record a voice message up to 60 seconds, or write a note) above a Live Chat card for Mariners at Seahawks with a Pick Your Side button",
     },
     {
-      src: "/bonneville-mobile/screenshot-explorescreen.jpg",
-      alt: "Explore screen with News and Podcasts tabs, team filter chips (Latest / Seattle Seahawks / Seattle Mariners / & other categories), and a vertical list of news article cards with cover photos",
+      src: "/bonneville-mobile/screenshot-my.jpg",
+      alt: "My screen with the account row, a Rewards card showing points and tier with progress to the next one, and the listener's followed teams below",
     },
     {
-      src: "/bonneville-mobile/screenshot-myscreen.jpg",
-      alt: "My account screen showing the loyalty-points dashboard (points, tier with progress to next tier), Saved Articles, Favorite Shows, In-Progress Podcasts, Favorite Videos and Shorts",
+      src: "/bonneville-mobile/screenshot-profile.jpg",
+      alt: "Profile sheet with My Interests (Following, Notifications, Email Newsletters) and My App Settings, including an appearance picker for System, Light and Dark",
+    },
+    {
+      src: "/bonneville-mobile/screenshot-newsletters.jpg",
+      alt: "Email Newsletters screen listing the station's newsletters with a toggle each, so a listener subscribes from inside the app",
+    },
+    {
+      src: "/bonneville-mobile/screenshot-team-following.jpg",
+      alt: "Seattle Sounders team page in the team's own colours, with a Following button and the confirmation that Seattle Sounders alerts are on, above the team's news",
+    },
+    {
+      src: "/bonneville-mobile/screenshot-follow-team.jpg",
+      alt: "Manage sheet over a followed team page, showing device notification state, a per-team alerts toggle, a team email-newsletter toggle, and an Unfollow action",
+    },
+    {
+      src: "/bonneville-mobile/screenshot-inbox.jpg",
+      alt: "Inbox sheet with All and Unread filters, a sponsored game-day offer at the top, today's Daily Briefing card summarising Seahawks, Mariners and Huskies stories, and yesterday's messages grouped below",
+    },
+    {
+      src: "/bonneville-mobile/screenshot-daily-briefing.jpg",
+      alt: "Daily Briefing reader: a dated digest of the stories published since the previous briefing, each numbered and tagged with its team, with a summary and a Read the story link",
+    },
+    {
+      src: "/bonneville-mobile/screenshot-mini-player.jpg",
+      alt: "Mini player docked above the tab bar while a live show plays, so playback follows the listener around the app",
     },
     {
       src: "/bonneville-mobile/screenshot-livestream-player.jpg",
-      alt: "Full-screen Now Playing livestream view with Major League Baseball cover art, a LIVE badge, Video/Audio output toggle, and a large red pause button",
+      alt: "Full-screen player on a live video stream, with the station's video feed, a LIVE badge, a Video/Audio output toggle, an Auto 1080p quality control, a pause button, and the newest live-chat message along the bottom",
     },
     {
-      src: "/bonneville-mobile/screenshot-vod-player.jpg",
-      alt: "Video-on-demand player showing a Bump & Stacy podcast episode preview with Save and Share buttons and the show description below",
+      src: "/bonneville-mobile/screenshot-audio-player.jpg",
+      alt: "The same player switched to Audio, showing the show's cover art, a LIVE badge, the Video/Audio toggle, and the newest live-chat message. The same chat follows an audio-only listener",
     },
     {
-      src: "/bonneville-mobile/screenshot-short-player.jpg",
-      alt: "Vertical short-form video player swiping between two clips, with a TALKING caption overlay and floating like / share controls on the right edge",
+      src: "/bonneville-mobile/screenshot-live-chat.jpg",
+      alt: "Live Chat docked under a video livestream, with a watching count, listener messages with coloured avatar initials, and a composer with an emoji button",
     },
     {
-      src: "/bonneville-mobile/screenshot-loginscreen.jpg",
-      alt: "Onboarding sign-in screen with the Seattle Sports 710 AM logo, the tagline 'Your Home for Sports', and Sign In / Sign Up buttons",
+      src: "/bonneville-mobile/screenshot-live-chat-pick-your-side.jpg",
+      alt: "Game-day chat for Mariners at Seahawks with a Pick your side card offering Mariners, Seahawks or Just Watching, and messages tagged with each fan's team as reactions fly over them",
+    },
+    {
+      src: "/bonneville-mobile/screenshot-live-chat-poll.jpg",
+      alt: "A 'Who scores next?' prediction poll pinned above the game-day chat with Mariners and Seahawks options, team-tagged messages below, and a team Cheer button beside the composer",
+    },
+    {
+      src: "/bonneville-mobile/screenshot-live-chat-reactions.jpg",
+      alt: "Game-day chat after voting closed, with an inline 'Touchdown, Seahawks 7-3' scoring divider, team-tagged messages, and a burst of emoji reactions from other fans",
+    },
+    {
+      src: "/bonneville-mobile/screenshot-live-chat-score-tab.jpg",
+      alt: "Score tab of the game-day chat showing Fans in this chat split 67% Mariners to 33% Seahawks with an Invite Fans button, and the finished 'Who scores next?' poll with its result",
     },
   ],
   summary:
@@ -64,13 +100,25 @@ export const bonnevilleMobile: Project = {
     "Kotlin",
   ],
   status:
-    "Live in production — 9 apps on the App Store and Google Play, with regular updates and active development.",
+    "Live in production. Nine apps on the App Store and Google Play, with game-day team chat, live predictions, and the in-app inbox all shipped to listeners. Still under active development.",
   problem:
-    "Bonneville needed nine branded apps without nine separate products to maintain. The answer was a shared platform: station identity lives in config, while feeds, playback, accounts, loyalty, and messaging stay common. New features ship once and land everywhere.",
+    "Bonneville needed nine branded apps without nine separate products to maintain. The answer was a shared platform: station identity lives in config, while feeds, playback, accounts, loyalty, and messaging stay common. New features ship once and land everywhere. The same shape made the game-day work cheap to add later: fan sides, live predictions, and in-chat scoring were built once and switched on across the sports markets together.",
   highlights: [
     {
       title: "One codebase, nine store listings",
       body: "Station config defines the logo, colors, app icon, push credentials, stream IDs, and market-specific labels. The build turns that map into separate App Store and Google Play submissions. Listeners get an app that feels local; the team gets one product to improve.",
+    },
+    {
+      title: "Team chat: fans pick a side and go at it",
+      body: "Every live stream carries a chat, and on game day that chat takes sides. A listener picks one of the two teams, or Just Watching, and from then on every message they send carries that team's badge, so the room reads as two sets of fans instead of one flat feed. The Cheer button throws their team's reaction across the screen, and a score tab shows how the room is split, 67% to 33%, with a button to pull more of your own fans in.",
+    },
+    {
+      title: "Predictions the game settles",
+      body: "Mid-game the chat pins a question (who scores next) and the room votes. Voting closes on its own, the scoring play drops into the conversation as a divider reading 'Touchdown, Seahawks 7-3', and the poll comes back resolved against what actually happened, next to the live scoreboard and the fan split on the score tab.",
+    },
+    {
+      title: "Following a team is the notification setting",
+      body: "The same sheet that follows a team turns its push alerts on or off and subscribes to its email newsletter, so a listener tunes the noise in the same place they chose the team. What the station sends then collects in an inbox inside the app: a daily briefing with the stories published since the previous one, plus sponsored messages. A notification missed on the lock screen is still waiting there later.",
     },
     {
       title: "CarPlay, built native because React Native had no good path",
@@ -82,7 +130,7 @@ export const bonnevilleMobile: Project = {
     },
     {
       title: "No dead air after the ad",
-      body: "A pre-roll ad is tolerable; a spinner after the ad is not. While the ad plays, the native module tells the main player to fetch and buffer the real stream in parallel. When the ad ends, playback hands off immediately.",
+      body: "Listeners will sit through a pre-roll ad, but not through a spinner once it finishes. While the ad plays, the native module tells the main player to fetch and buffer the real stream in parallel. When the ad ends, playback hands off immediately.",
     },
     {
       title: "Cloud writes kept deliberately small",
@@ -90,6 +138,10 @@ export const bonnevilleMobile: Project = {
     },
   ],
   learnings: [
+    {
+      lead: "A stream is one-way until the audience can answer back.",
+      body: "Playback was the product for a long time. Letting fans take a side turned the chat from a comment box into something with stakes, and the roadmap changed with it. We started planning around what a listener does during a show, not only what they hear.",
+    },
     {
       lead: "Product and architecture have to agree early.",
       body: "The biggest decision was not a screen or a framework. It was choosing one shared platform instead of nine parallel apps, and making the roadmap fit that shape from day one.",

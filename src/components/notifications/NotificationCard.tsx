@@ -19,7 +19,7 @@ export interface NotificationCardProps {
   actions?: NotificationCardAction[];
   /**
    * Visual surface treatment.
-   * - `"default"` (mobile): dense `bg-default/80` with subtle backdrop blur — reads on the wallpaper standalone.
+   * - `"default"` (mobile): dense `bg-default/80` with subtle backdrop blur, so it reads on the wallpaper standalone.
    * - `"liquid-glass"` (desktop NC): translucent liquid-glass surface designed to sit on the already-frosted panel.
    */
   variant?: "default" | "liquid-glass";

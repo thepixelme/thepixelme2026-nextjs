@@ -30,7 +30,8 @@ export function writeConsent(value: ConsentValue): boolean {
     document.cookie = `${GA_CONSENT_COOKIE}=${value}; Max-Age=${COOKIE_MAX_AGE}; Path=/; SameSite=Lax${secure}`;
     // document.cookie assignment doesn't throw when the browser rejects the
     // cookie (third-party blocking, quota, malformed value). Read back to
-    // verify — preserves fail-closed posture on Accept-with-storage-failure.
+    // verify, which preserves the fail-closed posture when Accept is picked
+    // but storage fails.
     return readConsent() === value;
   } catch {
     return false;
@@ -50,7 +51,7 @@ export type TerminalCommand =
   | "clear"
   | "unknown";
 
-// Every variant is documented in docs/analytics-events.md — keep the two in
+// Every variant is documented in docs/analytics-events.md, so keep the two in
 // sync. `link_url`, `link_domain`, `method` and `percent_scrolled` reuse GA4's
 // built-in dimensions; every other param must be registered as a custom
 // dimension in GA before it shows up in reports.
@@ -124,7 +125,7 @@ export function trackEvent(event: GAEvent) {
   if (!process.env.NEXT_PUBLIC_GA_ID) return;
   const { name, ...rest } = event;
   const params: EventParams = {
-    // Which shell the visitor was looking at — the same split as useIsMobile().
+    // Which shell the visitor was looking at, the same split as useIsMobile().
     shell: window.matchMedia(MOBILE_MEDIA_QUERY).matches ? "mobile" : "desktop",
   };
   for (const [key, value] of Object.entries(rest)) {
@@ -153,7 +154,7 @@ export function trackOutboundClick(
   try {
     domain = new URL(url).hostname;
   } catch {
-    // Relative or malformed URL — send the event without a domain.
+    // Relative or malformed URL: send the event without a domain.
   }
   trackEvent({
     name: "outbound_click",

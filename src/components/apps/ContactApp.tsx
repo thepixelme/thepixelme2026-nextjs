@@ -113,7 +113,7 @@ export default function ContactApp() {
       payload.error === "rate_limit"
     ) {
       trackEvent({ name: "contact_form_error", error_type: "rate_limit" });
-      setErrorMsg("Too many messages — try again in a few minutes.");
+      setErrorMsg("Too many messages. Try again in a few minutes.");
       setStatus("error");
       return;
     }
@@ -219,7 +219,7 @@ export default function ContactApp() {
       <div className="flex shrink-0 items-center justify-end gap-3 border-t border-separator px-5 py-3">
         <output aria-live="polite" className="mr-auto text-[12px] empty:hidden">
           {status === "sent" && (
-            <span className="text-foreground/70">Message sent — thanks!</span>
+            <span className="text-foreground/70">Message sent. Thanks!</span>
           )}
           {status === "error" && errorMsg && (
             <span className="text-red-500">{errorMsg}</span>

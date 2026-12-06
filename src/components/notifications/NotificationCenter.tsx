@@ -6,7 +6,7 @@ import { Children, type ReactNode, useEffect, useId, useRef } from "react";
 import { useNotificationCenter } from "@/lib/notification-center";
 
 interface Props {
-  /** First-actionable element inside the panel — focused on open. If not provided, the close X is focused. Note: when `persistent`, the X is not rendered, so callers that rely on the fallback get a silent no-op. */
+  /** First-actionable element inside the panel, focused on open. If not provided, the close X is focused. Note: when `persistent`, the X is not rendered, so callers that rely on the fallback get a silent no-op. */
   initialFocusRef?: React.RefObject<HTMLElement | null>;
   children?: ReactNode;
 }
@@ -49,7 +49,7 @@ export default function NotificationCenter({
       if (prev && document.contains(prev)) {
         // Don't steal focus from an underlying control the user moved to
         // while the panel was non-blocking (persistent mode allows
-        // click-through). Only restore if focus is still captive — inside
+        // click-through). Only restore if focus is still captive, inside
         // the panel or on body.
         const active = document.activeElement;
         const focusStillCaptive =
@@ -67,7 +67,7 @@ export default function NotificationCenter({
     <AnimatePresence>
       {open && (
         <>
-          {/* Transparent backdrop — closes on click, doesn't dim (matches macOS).
+          {/* Transparent backdrop: closes on click, doesn't dim (matches macOS).
               Suppressed while persistent so the rest of the page stays interactive. */}
           {!persistent && (
             <button

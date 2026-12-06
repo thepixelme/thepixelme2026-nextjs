@@ -100,7 +100,7 @@ export function MobileImageViewer({
     return () => ro.disconnect();
   }, []);
 
-  // Full reset on index change — component stays mounted across screenshots
+  // Full reset on index change, since the component stays mounted across screenshots
   // so filmstrip scroll position survives, but image-local state must not
   // bleed (otherwise the next image briefly renders with the previous fitScale).
   // biome-ignore lint/correctness/useExhaustiveDependencies: index is the trigger; body uses setters and refs
@@ -159,7 +159,7 @@ export function MobileImageViewer({
     const start = gestureStart.current;
     if (!start) return;
 
-    // Pinch — anchor all math to gestureStart snapshot, not closure state.
+    // Pinch: anchor all math to gestureStart snapshot, not closure state.
     if (start.kind === "pinch" && pointers.current.size === 2) {
       const rect = canvasRef.current?.getBoundingClientRect();
       if (!rect) return;
@@ -193,7 +193,7 @@ export function MobileImageViewer({
     const dy = e.clientY - start.startY;
 
     if (start.zoom > 1) {
-      // Pan when zoomed in — read from snapshot, not closure pan.
+      // Pan when zoomed in: read from snapshot, not closure pan.
       setPan({ x: start.panX + dx, y: start.panY + dy });
     } else {
       // Drag-to-dismiss / drag-to-navigate. Bounded opacity: upward drags
@@ -244,11 +244,11 @@ export function MobileImageViewer({
     const dist = Math.hypot(dx, dy);
     const duration = performance.now() - start.startTime;
 
-    // Swipe classification — only when not zoomed (panning has its own UX).
+    // Swipe classification: only when not zoomed (panning has its own UX).
     if (start.zoom <= 1 && dist >= TAP_MOVE_THRESHOLD) {
       if (dy > DISMISS_Y_THRESHOLD && Math.abs(dy) > Math.abs(dx)) {
         onClose();
-        // Don't reset gesture — viewer unmounts.
+        // Don't reset gesture: the viewer unmounts.
         return;
       }
       if (Math.abs(dx) > NAV_X_THRESHOLD && Math.abs(dx) > Math.abs(dy)) {
@@ -262,7 +262,7 @@ export function MobileImageViewer({
         gestureStart.current = null;
         return;
       }
-      // Sub-threshold movement — spring back.
+      // Sub-threshold movement: spring back.
       setGesture({ x: 0, y: 0, dismissOpacity: 1 });
       gestureStart.current = null;
       return;
@@ -296,7 +296,7 @@ export function MobileImageViewer({
 
   return (
     <div className="flex h-full flex-col bg-surface-tertiary">
-      {/* Top bar — always visible. In-flow so it reserves space above the canvas. */}
+      {/* Top bar: always visible. In-flow so it reserves space above the canvas. */}
       <div className="relative flex h-11 shrink-0 items-center border-b border-separator bg-surface">
         <button
           type="button"
@@ -360,7 +360,7 @@ export function MobileImageViewer({
         </div>
       </div>
 
-      {/* Filmstrip — always visible; hidden only when single screenshot. */}
+      {/* Filmstrip: always visible; hidden only when single screenshot. */}
       {screenshots.length > 1 && (
         <div className="flex h-16 shrink-0 gap-2 overflow-x-auto border-t border-separator bg-surface px-2 py-2">
           {screenshots.map((s, i) => (

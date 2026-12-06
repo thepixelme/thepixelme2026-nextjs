@@ -1,6 +1,6 @@
 /**
  * Server-safe consent contract. No "use client", no server-only imports, no
- * third-party imports — so both `analytics.ts` (which pulls the client-only
+ * third-party imports, so both `analytics.ts` (which pulls the client-only
  * @next/third-parties/google) and `analytics-server.ts` (which calls
  * next/headers cookies()) can import from here without cross-contamination.
  */

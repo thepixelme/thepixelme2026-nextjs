@@ -13,7 +13,7 @@ const SHORT_FORMAT = new Intl.DateTimeFormat(undefined, {
 });
 
 // Inlined at build time (NEXT_PUBLIC_*). When unset, the clock stays plain
-// text — mobile has no NC panel to open empty, so making it a button would
+// text, since mobile has no NC panel to open empty, so making it a button would
 // be an invisible no-op.
 const ANALYTICS_ENABLED = Boolean(process.env.NEXT_PUBLIC_GA_ID);
 

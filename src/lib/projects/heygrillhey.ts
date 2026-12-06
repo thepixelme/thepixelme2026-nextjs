@@ -2,7 +2,7 @@ import type { Project } from "./types";
 
 export const heygrillhey: Project = {
   id: "heygrillhey",
-  title: "Hey Grill Hey — Recipe and commerce rebuild",
+  title: "Hey Grill Hey: recipe and commerce rebuild",
   tags: ["Web", "WordPress", "Shopify", "TypeScript", "React"],
   link: "https://heygrillhey.com",
   linkLabel: "Visit heygrillhey.com",
@@ -33,9 +33,9 @@ export const heygrillhey: Project = {
     },
   ],
   summary:
-    "A faster, easier-to-shop rebuild of Susie Bulloch's BBQ recipe site, bringing recipes, ads, and Shopify products into one responsive experience.",
+    "A faster, easier-to-shop rebuild of Susie Bulloch's BBQ recipe site, with the recipes, the ads, and the Shopify store all in one responsive front end.",
   description:
-    "I worked on the front end with a small team to move Hey Grill Hey from a traditional WordPress theme to a Gatsby site powered by WordPress and Shopify. The result was faster for readers, cleaner for shoppers, and still familiar for the editorial team.",
+    "I worked on the front end with a small team to move Hey Grill Hey from a traditional WordPress theme to a Gatsby site powered by WordPress and Shopify. Readers got a quicker site and shoppers got a shorter path to the store, while the editorial team kept the CMS they already knew.",
   role: "Front-end developer, on a small team",
   stack: [
     "Gatsby",
@@ -56,7 +56,7 @@ export const heygrillhey: Project = {
     },
     {
       title: "Brought the store into the recipe experience",
-      body: "Shopify products are rendered inside the same Gatsby app as the recipes, with shared navigation and styling. That made the path from a recipe to a sauce, rub, kit, or cookbook feel like one brand experience instead of a jump to another storefront.",
+      body: "Shopify products are rendered inside the same Gatsby app as the recipes, with shared navigation and styling. That made the step from a recipe to a sauce, rub, kit, or cookbook feel like part of the same site instead of a jump to another storefront.",
     },
     {
       title: "Improved page speed without dropping revenue needs",
@@ -64,11 +64,11 @@ export const heygrillhey: Project = {
     },
     {
       title: "Designed for cooks on phones",
-      body: "Recipe cards, ingredient checklists, product galleries, and ad placements all reflow from desktop to mobile. That mattered because recipe traffic often comes from people cooking in the moment, not browsing from a perfect desk setup.",
+      body: "Recipe cards, ingredient checklists, product galleries, and ad placements all reflow from desktop to mobile. That mattered because recipe traffic often comes from someone standing at a grill with one hand free, rather than from a desk.",
     },
     {
       title: "Protected ad performance and the reading experience",
-      body: "Ad units are placed in-content, in the desktop rail, and in mobile-friendly positions, with fixed-height containers to avoid layout jumps. Below-the-fold slots load only when needed, improving viewability without making the page feel heavy.",
+      body: "Ad units are placed in-content, in the desktop rail, and in mobile-friendly positions, with fixed-height containers to avoid layout jumps. Below-the-fold slots load only when they scroll into view, which keeps viewability up and the page light.",
     },
     {
       title: "Made every recipe easier to maintain and reuse",

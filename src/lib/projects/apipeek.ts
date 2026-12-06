@@ -2,7 +2,7 @@ import type { Project } from "./types";
 
 export const apipeek: Project = {
   id: "apipeek",
-  title: "APIPeek — JSON viewer & API sandbox",
+  title: "APIPeek: JSON viewer and API sandbox",
   tags: ["React", "TypeScript", "App", "Web"],
   link: "https://chromewebstore.google.com/detail/apipeek/kpndkgphbnjghmaonfhhcmlnamlaegee",
   linkLabel: "Install on Chrome Web Store",
@@ -59,7 +59,7 @@ export const apipeek: Project = {
     },
     {
       title: "Lazy-loading 1.4 MB of quicktype-core out of the content bundle",
-      body: "`quicktype-core` is too large to ship in the content script. I moved schema generation to the service worker and load the package only when someone asks for types. Normal JSON pages stay fast; the heavier code is paid for once, at the moment it is needed.",
+      body: "`quicktype-core` is too large to ship in the content script. I moved schema generation to the service worker and load the package only when someone asks for types. Normal JSON pages stay fast, and the big download only happens when someone actually asks for types.",
     },
   ],
   designNotes:

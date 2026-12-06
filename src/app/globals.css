@@ -70,7 +70,7 @@
  *   - Default base variables (split below):
  *       `:root`                                        → light defaults + cross-theme primitives.
  *       `html.glass-dark, html[data-theme="glass-dark"]`  → dark default overrides.
- *   - Pro glass theme overrides (variable values only — the upstream `@layer components`
+ *   - Pro glass theme overrides (variable values only; the upstream `@layer components`
  *     block targeted HeroUI BEM classes that don't exist here).
  *
  * Source paths (when this needs updating):
@@ -301,7 +301,7 @@ html[data-theme="glass-dark"] {
   --field-shadow: 0 0 0 0 transparent inset;
 }
 
-/* == Pro glass theme overrides — light ==================================== */
+/* == Pro glass theme overrides, light ===================================== */
 html.glass-light,
 html[data-theme="glass-light"] {
   --glass-blur: 20px;
@@ -353,7 +353,7 @@ html[data-theme="glass-light"] {
   --chart-5: oklch(75% 0.06 240);
 }
 
-/* == Pro glass theme overrides — dark ===================================== */
+/* == Pro glass theme overrides, dark ====================================== */
 html.glass-dark,
 html[data-theme="glass-dark"] {
   --glass-blur: 36px;

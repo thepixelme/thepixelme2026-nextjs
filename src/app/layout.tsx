@@ -16,8 +16,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title:
-    "Nhat Nguyen - Bridging the Gap Between Business Vision and Technical Reality",
+  title: "Nhat Nguyen - Full-stack engineer and product strategist",
   description: "Nhat's little home on the web.",
   appleWebApp: {
     title: "ThePixelMe",
@@ -45,7 +44,7 @@ export default function RootLayout({
             Wrapped in Suspense so the `cookies()` read inside
             AnalyticsConsentServer stays isolated from the rest of the
             layout. If the route ends up fully dynamic anyway (no PPR /
-            Cache Components configured), the cost is small — single page +
+            Cache Components configured), the cost is small: one page plus
             /api/contact.
           */}
           <Suspense fallback={null}>

@@ -94,9 +94,9 @@ A plain object (not an interface'd type) with the operator's identity:
 | ---------- | ---------- | ---------------------------------------------------------------------------------------------- |
 | `name`     | `string`   | `"Nhat Nguyen"`                                                                                |
 | `handle`   | `string`   | `"thepixelme"`                                                                                 |
-| `title`    | `string`   | `"Bridging the Gap Between Business Vision and Technical Reality"`                             |
+| `title`    | `string`   | `"Full-stack engineer and product strategist"`                                                 |
 | `location` | `string`   | `"USA, Earth"`                                                                                 |
-| `bio`      | `string`   | `"I am a Full-Stack Engineer and Product Strategist who builds with a commercial mindset. I specialize in architecting systems where technical decisions drive business growth, transforming abstract requirements into robust, high-performance digital ecosystems."` |
+| `bio`      | `string`   | `"I build software and I think about what it costs and what it earns. The work I like best is where the technical decision and the business decision are the same decision: what to build, what to buy, and what it will cost to run once real customers are on it. Requirements usually arrive vague. My job is to turn them into something that holds up when it is under load."` |
 | `skills`   | `{ category: string; items: string[] }[]` | 3 groups, 12 entries total: **Core Tech** (JavaScript, TypeScript, React, React Native, Node.js, PostgreSQL), **Cloud & Scaling** (AWS/DevOps, CI/CD Pipeline, System Architecture), **Business & Product** (Product Strategy & Roadmapping, Agile Leadership, User-Centric Design) |
 
 The destination address for the contact form is *not* in this object — it lives in the server-only `CONTACT_EMAIL` env var (see [.env.example](../.env.example)) so forks set their own and the value never reaches the client bundle.
@@ -116,10 +116,10 @@ Order matters — it determines the rendered order in About → Find me.
 | `id`                | file                                                             | `title`                                          | `tags`                                                                                      | rich case-study?              |
 | ------------------- | ---------------------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------- | ----------------------------- |
 | `lamgig-platform`   | [lamgig-platform.ts](../src/lib/projects/lamgig-platform.ts)     | LamGig: The growth platform for small businesses | Web · App · Next.js · PostgreSQL · React · TypeScript · Swift · Node.js · Supabase · Stripe | yes (full + 10 shots)          |
-| `bonneville-mobile` | [bonneville-mobile.ts](../src/lib/projects/bonneville-mobile.ts) | Bonneville News & Sports Mobile                  | React Native · TypeScript · App                                                             | yes (full + 9 portrait shots) |
+| `bonneville-mobile` | [bonneville-mobile.ts](../src/lib/projects/bonneville-mobile.ts) | Bonneville News & Sports Mobile                  | React Native · TypeScript · App                                                             | yes (full + 18 portrait shots) |
 | `claudeswitcher`    | [claudeswitcher.ts](../src/lib/projects/claudeswitcher.ts)       | ClaudeSwitcher                                   | Swift · App                                                                                 | yes (full + logo + 2 shots)   |
-| `heygrillhey`       | [heygrillhey.ts](../src/lib/projects/heygrillhey.ts)             | Hey Grill Hey — Recipe and commerce rebuild      | Web · WordPress · Shopify · TypeScript · React                                              | yes (full + 6 shots)          |
-| `apipeek`           | [apipeek.ts](../src/lib/projects/apipeek.ts)                     | APIPeek — JSON viewer & API sandbox              | React · TypeScript · App · Web                                                              | yes (full + 4 shots)          |
+| `heygrillhey`       | [heygrillhey.ts](../src/lib/projects/heygrillhey.ts)             | Hey Grill Hey: recipe and commerce rebuild       | Web · WordPress · Shopify · TypeScript · React                                              | yes (full + 6 shots)          |
+| `apipeek`           | [apipeek.ts](../src/lib/projects/apipeek.ts)                     | APIPeek: JSON viewer and API sandbox             | React · TypeScript · App · Web                                                              | yes (full + 4 shots)          |
 
 Each project lives in its own file under [src/lib/projects/](../src/lib/projects/) so that long-form copy doesn't crowd one giant module. [index.ts](../src/lib/projects/index.ts) imports each project file and exports `PROJECTS: Project[]` in the order they should appear in the Finder grid.
 

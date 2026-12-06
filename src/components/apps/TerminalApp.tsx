@@ -12,11 +12,11 @@ interface Line {
 
 const HELP = [
   "Available commands:",
-  "  whoami        — print the operator",
-  "  ls projects   — list portfolio projects",
-  "  cat about.md  — print bio",
-  "  clear         — clear the screen",
-  "  help          — show this message",
+  "  whoami        print the operator",
+  "  ls projects   list portfolio projects",
+  "  cat about.md  print bio",
+  "  clear         clear the screen",
+  "  help          show this message",
 ];
 
 const GREETING = [
@@ -38,7 +38,7 @@ const KNOWN_COMMANDS: readonly TerminalCommand[] = [
   "clear",
 ];
 
-// Sends only the recognised command and path, never the raw input — a
+// Sends only the recognised command and path, never the raw input, since a
 // visitor can type anything into a shell.
 function trackCommand(name: string, target: string | undefined) {
   const command = KNOWN_COMMANDS.find((c) => c === name) ?? "unknown";
@@ -98,7 +98,7 @@ export default function TerminalApp() {
     trackCommand(name, target);
     const next: string[] = [];
     if (name === "help") next.push(...HELP);
-    else if (name === "whoami") next.push(`${ABOUT.handle} — ${ABOUT.title}`);
+    else if (name === "whoami") next.push(`${ABOUT.handle}, ${ABOUT.title}`);
     else if (name === "ls") {
       if (!target) next.push(HOME_LISTING);
       else if (target === "projects") {

@@ -143,8 +143,8 @@ export async function POST(request: NextRequest) {
   }
 
   const finalSubject = `[Portfolio] ${subject || `Hello from ${name}`}`;
-  const text = `${message}\n\n— ${name} <${email}>`;
-  const html = `<p>${escapeHtml(message).replace(/\n/g, "<br>")}</p><p style="color:#888">— ${escapeHtml(name)} &lt;${escapeHtml(email)}&gt;</p>`;
+  const text = `${message}\n\nFrom: ${name} <${email}>`;
+  const html = `<p>${escapeHtml(message).replace(/\n/g, "<br>")}</p><p style="color:#888">From: ${escapeHtml(name)} &lt;${escapeHtml(email)}&gt;</p>`;
 
   const resend = new Resend(apiKey);
 

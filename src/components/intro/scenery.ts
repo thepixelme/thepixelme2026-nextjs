@@ -4,7 +4,7 @@ import { DESK_UNIT } from "./camera";
 // and hydrated in every browser engine, so it must come out bit-identical
 // everywhere: use only + - * / % and Math.round/min/max/floor/ceil/imul, which
 // IEEE 754 and the JS spec pin down exactly. Never Math.sin, Math.pow / **,
-// or other library maths — their last bits differ between engines (e.g.
+// or other library maths, whose last bits differ between engines (e.g.
 // JavaScriptCore in Safari) and break hydration.
 
 export function mulberry32(seed: number) {
@@ -55,8 +55,8 @@ export function flamePath(
 }
 
 // Laptop base for LaptopFrame, seen from slightly above. Points on the deck
-// are given in plan coordinates — u across 0..1, v from the hinge (0) to the
-// front edge (1) — and projected in perspective onto a trapezoid that widens
+// are given in plan coordinates (u across 0..1, v from the hinge (0) to the
+// front edge (1)) and projected in perspective onto a trapezoid that widens
 // towards the viewer, in the same units as DeskScene (1% of the screen width).
 // The camera looks squarely at the screen, so with the lid tilted back ~25°
 // the 22 cm deck foreshortens to sin 25° ≈ 0.42 of its plan depth (73 units).

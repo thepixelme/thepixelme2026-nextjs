@@ -29,17 +29,17 @@ export default function AnalyticsConsent({ initialConsent }: Props) {
   const closeAfterChoiceRef = useRef(false);
   const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
-  // (1) Mark the NC persistent while undecided — close attempts are refused
+  // (1) Mark the NC persistent while undecided, so close attempts are refused
   //     so the consent card stays visible, but the rest of the page remains
   //     interactive (the backdrop is suppressed in persistent mode).
-  //     Declared FIRST so its effect runs first in declaration order — the
+  //     Declared FIRST so its effect runs first in declaration order, before the
   //     deferred-close effect below depends on persistentRef.current being
   //     false by the time it runs.
   useEffect(() => {
     setPersistent(consent.enabled && consent.consent === null);
   }, [consent.enabled, consent.consent, setPersistent]);
 
-  // (2) Auto-open desktop NC on first visit when undecided — held back until
+  // (2) Auto-open desktop NC on first visit when undecided, held back until
   //     the laptop intro has zoomed into the desktop.
   useEffect(() => {
     if (
@@ -53,7 +53,7 @@ export default function AnalyticsConsent({ initialConsent }: Props) {
   }, [isMobile, introPending, consent.enabled, consent.consent, setOpen]);
 
   // (3) Deferred close after a user pick. Declared LAST so it runs AFTER the
-  //     persistent effect — by which point setPersistent(false) has flipped
+  //     persistent effect, by which point setPersistent(false) has flipped
   //     persistentRef.current synchronously, so setOpen(false) here is honored.
   useEffect(() => {
     if (closeAfterChoiceRef.current && consent.consent !== null) {
@@ -94,7 +94,7 @@ export default function AnalyticsConsent({ initialConsent }: Props) {
     consent.accept();
   };
 
-  // Mobile banner — always rendered in HTML (SSR-friendly) and shown only
+  // Mobile banner: always rendered in HTML (SSR-friendly) and shown only
   // where the touch shell is, via the `mobile:` custom variant (same media
   // query as `useIsMobile()`). While the desk intro may still play
   // (`introPending` is true on the server too) it is also hidden wherever the
@@ -123,7 +123,7 @@ export default function AnalyticsConsent({ initialConsent }: Props) {
     </div>
   );
 
-  // Desktop card — client-gated on `isMobile === false`. Desktop is already
+  // Desktop card: client-gated on `isMobile === false`. Desktop is already
   // 100/100 on PSI so we don't pay the cost of SSR here.
   const desktopCard =
     isMobile === false ? (

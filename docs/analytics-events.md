@@ -81,7 +81,7 @@ Optional second goal, a click through to a live project: **Admin → Data displa
 | Setting | Recommendation | Why |
 |---|---|---|
 | Page views | On | Records the one `page_view` per visit. "Page changes based on browser history events" does nothing here; the URL never changes. |
-| Scrolls | Off (harmless either way) | GA's `scroll` watches the page itself, which never scrolls here. `case_study_scroll` measures reading depth instead. |
+| Scrolls | **Off** | GA's `scroll` watches the page itself, which fits the screen and never scrolls, so GA fires `scroll` once on every page load and it means nothing. `case_study_scroll` measures reading depth instead. |
 | Outbound clicks | On | GA's automatic `click` event (`outbound: true`) catches every external link, including any not instrumented. `outbound_click` adds which surface and project the link came from. |
 | Site search | Off | There are no search-result URLs. |
 | Form interactions | **Off** | The Terminal prompt is a `<form>`, so typed commands can show up as `form_start` / `form_submit`, and the contact form's `form_submit` fires on failed sends too. The `contact_form_*` events cover this precisely. |
@@ -291,8 +291,8 @@ Fired from [TerminalApp.tsx](../src/components/apps/TerminalApp.tsx). Answers: d
 | `lamgig-platform` | LamGig: The growth platform for small businesses |
 | `bonneville-mobile` | Bonneville News & Sports Mobile |
 | `claudeswitcher` | ClaudeSwitcher |
-| `heygrillhey` | Hey Grill Hey — Recipe and commerce rebuild |
-| `apipeek` | APIPeek — JSON viewer & API sandbox |
+| `heygrillhey` | Hey Grill Hey: recipe and commerce rebuild |
+| `apipeek` | APIPeek: JSON viewer and API sandbox |
 
 ## Reading the data in GA
 

@@ -7,9 +7,9 @@ export interface Social {
 export const ABOUT = {
   name: "Nhat Nguyen",
   handle: "thepixelme",
-  title: "Bridging the Gap Between Business Vision and Technical Reality",
+  title: "Full-stack engineer and product strategist",
   location: "USA, Earth",
-  bio: "I am a Full-Stack Engineer and Product Strategist who builds with a commercial mindset. I specialize in architecting systems where technical decisions drive business growth, transforming abstract requirements into robust, high-performance digital ecosystems.",
+  bio: "I build software and I think about what it costs and what it earns. The work I like best is where the technical decision and the business decision are the same decision: what to build, what to buy, and what it will cost to run once real customers are on it. Requirements usually arrive vague. My job is to turn them into something that holds up when it is under load.",
   skills: [
     {
       category: "Core Tech",
