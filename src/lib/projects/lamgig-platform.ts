@@ -2,7 +2,7 @@ import type { Project } from "./types";
 
 export const lamgigPlatform: Project = {
   id: "lamgig-platform",
-  title: "LamGig: The growth platform for small businesses",
+  title: "LamGig: the growth platform for small businesses",
   tags: [
     "Web",
     "App",
@@ -62,8 +62,8 @@ export const lamgigPlatform: Project = {
   summary:
     "The technology big chains pay six figures for, in one product a small business can run by itself: a website and apps under its own name, online ordering and payments, appointment booking, a customer list that sorts itself, automatic marketing, and loyalty points.",
   description:
-    "I founded LamGig and designed and built all of it myself: the dashboard business owners work in, the websites and iPhone and Android apps their customers use, and everything behind them that takes payments, books appointments, and sends marketing. It comes to more than 250,000 lines of code and more than 3,000 automated tests, the kind of product a company would normally give to a full team.",
-  role: "Founder, designer, and sole engineer",
+    "I co-founded LamGig and designed and built all of it myself: the dashboard business owners work in, the websites and iPhone and Android apps their customers use, and everything behind them that takes payments, books appointments, and sends marketing. It comes to more than 250,000 lines of code and more than 3,000 automated tests, the kind of product a company would normally give to a full team.",
+  role: "Co-founder, designer, and sole engineer",
   stack: [
     "Next.js 16",
     "React 19",
@@ -134,7 +134,7 @@ export const lamgigPlatform: Project = {
     },
     {
       lead: "Prove it on real services, not on paper.",
-      body: "Each phase ended with a sign-off run against real services: real Gmail and Outlook inboxes, live Stripe configuration in production, push delivered to a real iPhone through Apple, and alerts fired on purpose in production to prove they work. Anything I didn't actually run is recorded as untested, which kept a one-person project honest as it grew.",
+      body: "Each phase ended with a sign-off run against real services: real Gmail and Outlook inboxes, live Stripe configuration in production, push delivered to a real iPhone through Apple, and alerts fired on purpose in production to prove they work. Anything I didn't actually run is recorded as untested, which kept a project with one engineer honest as it grew.",
     },
   ],
 };

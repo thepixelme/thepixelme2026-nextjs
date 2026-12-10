@@ -288,7 +288,7 @@ Fired from [TerminalApp.tsx](../src/components/apps/TerminalApp.tsx). Answers: d
 
 | `project_id` | Project |
 |---|---|
-| `lamgig-platform` | LamGig: The growth platform for small businesses |
+| `lamgig-platform` | LamGig: the growth platform for small businesses |
 | `bonneville-mobile` | Bonneville News & Sports Mobile |
 | `claudeswitcher` | ClaudeSwitcher |
 | `heygrillhey` | Hey Grill Hey: recipe and commerce rebuild |

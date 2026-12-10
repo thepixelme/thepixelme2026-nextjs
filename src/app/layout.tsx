@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import { Suspense } from "react";
 import AnalyticsConsentServer from "@/components/analytics/AnalyticsConsentServer";
 import { NotificationCenterProvider } from "@/lib/notification-center";
+import { ABOUT } from "@/lib/portfolio-data";
 import "./globals.css";
 
 const inter = Inter({
@@ -16,8 +17,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Nhat Nguyen - Full-stack engineer and product strategist",
-  description: "Nhat's little home on the web.",
+  title: `${ABOUT.name} - ${ABOUT.title}`,
+  description:
+    "Director of Product at Bonneville International and Co-Founder of LamGig. More than a decade of software engineering.",
   appleWebApp: {
     title: "ThePixelMe",
   },
